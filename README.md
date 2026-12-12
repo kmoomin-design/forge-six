@@ -339,3 +339,12 @@ If you add a new exercise, add a picture for it at `img/ex/<id>.jpg`.
 ## Safety
 
 Warm up with the Prime block every time. Use collars on the barbell and a spotter or safety pins on heavy bench and squat sets. Stop a set if form breaks or something hurts, and check with a physio or doctor before starting if you have an injury.
+
+## Fuel tab (nutrition)
+
+- Two meals and a protein yoghurt bowl a day, 1,780 to 1,940 kcal, 2,000 kcal cap, about 170 g protein.
+- Halal, iron-rich, no pork, ham or avocado.
+- Two-week family dinner rotation (A and B weeks), with your plate and the family amounts.
+- Daily check-in: morning weight, water (3 L), creatine and magnesium. Weekly averages drive the advice.
+- Weekly Pak'nSAVE list for a family of four, grouped by aisle, with tick-off, copy and an estimated total against a $300 budget.
+- Food data, prices and recipes live in `ING`, `M1`, `SNACK`, `DIN`, `ROT` and `BASICS` in `index.html`. Prices taken from paknsave.co.nz in December 2026.

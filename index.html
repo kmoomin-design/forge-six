@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png">
 <title>Forge Six</title>
-<meta name="claude:search" content="A six-week full body training app built on reverse pyramid strength, explosive power and mobility work. It works out the current week and day from a start date, lists each workout's blocks with sets, reps, loads and rest, and steps through every set with a rest timer and a load log. Dark gym look with photo thumbnails, like a mobile fitness app or workout tracker.">
+<meta name="claude:search" content="A six-week full body training app built on reverse pyramid strength, explosive power and mobility work. It works out the current week and day from a start date, lists each workout's blocks with sets, reps, loads and rest, and steps through every set with a rest timer and a load log. It also plans two meals and a protein bowl a day under 2,000 kcal, logs weight and water, and builds a weekly grocery list for a family of four. Dark gym look with photo thumbnails, like a mobile fitness app or workout tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -158,6 +158,46 @@ h1,h2,h3{font-family:var(--disp);font-stretch:125%;font-weight:900;margin:0;line
 .dlg{background:var(--s1);border-radius:22px;padding:20px;margin:16px;max-width:420px;width:100%;align-self:center}
 .dlg p{margin:0 0 16px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--s3);padding:10px 16px;border-radius:999px;font-size:14px;z-index:40}
+/* fuel */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 16px 12px;background:var(--s1);border-radius:999px;padding:4px}
+.tabs button{min-height:44px;border-radius:999px;font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--accInk)}
+.fhero{margin:0 16px;border-radius:24px;padding:20px;background:linear-gradient(160deg,#3a120d,#161719 65%)}
+.big{font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:clamp(48px,15vw,68px);line-height:1;margin-top:4px}
+.big small{font-size:18px;color:var(--mut);font-weight:700}
+.meter{height:10px;border-radius:5px;background:var(--s3);margin-top:12px;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--acc)}
+.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.macros div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px}
+.macros b{display:block;font-size:18px}.macros small{color:var(--mut);font-size:12px}
+.meal{background:var(--s1);border-radius:var(--r);margin-bottom:10px}
+.meal>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:14px;min-height:64px}
+.meal .k{font-size:13px;color:var(--mut)}.meal .t{font-weight:700;font-size:17px;line-height:1.25}
+.meal .n{text-align:right;font-size:13px;color:var(--mut)}.meal .n b{display:block;color:var(--ink);font-size:17px}
+.meal .body{padding:0 14px 14px;font-size:14px;color:var(--mut)}
+.meal ol{margin:8px 0;padding-left:20px}.meal p{margin:8px 0}
+.meal table{width:100%;border-collapse:collapse;font-size:14px}
+.meal td{padding:6px 0;border-bottom:1px solid var(--s3)}.meal td+td{text-align:right;color:var(--ink);padding-left:10px}
+.fe{color:var(--ok);font-size:12px;font-weight:600;margin-left:8px}
+.chk{display:grid;gap:14px;background:var(--s1);border-radius:var(--r);padding:14px}
+.wt{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center}
+.wt input{width:100%;text-align:center;background:var(--s2);border:0;border-radius:12px;font-size:24px;font-weight:700;min-height:48px}
+.wt button{height:48px;border-radius:12px;background:var(--s2);font-size:22px;font-weight:700}
+.cups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px}
+.cups button{min-height:44px;border-radius:12px;background:var(--s2);font-size:13px;font-weight:700;color:var(--mut)}
+.cups button.on{background:#2f6fb3;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--s2);font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.budget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.budget div{background:var(--s1);border-radius:14px;padding:12px}
+.budget b{display:block;font-family:var(--disp);font-stretch:112%;font-size:26px}.budget b.over{color:var(--acc)}
+.budget small{color:var(--mut);font-size:12px;line-height:1.3;display:block}
+.grp h3{font-size:15px;color:var(--mut);margin:20px 0 2px}
+.item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--s2);min-height:56px}
+.item .nm{display:block;font-weight:600;line-height:1.3}.item .q{display:block;font-size:13px;color:var(--mut)}
+.item.got .nm{text-decoration:line-through;color:var(--dim)}
+.item .c{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -167,7 +207,9 @@ h1,h2,h3{font-family:var(--disp);font-stretch:125%;font-weight:900;margin:0;line
     <div class="brand">FORGE <b>SIX</b></div>
     <button class="icon" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
+  <nav class="tabs wrap" role="tablist" aria-label="Section"><button role="tab" data-tab="train" aria-selected="true">Train</button><button role="tab" data-tab="fuel" aria-selected="false">Fuel</button></nav>
   <main class="wrap" id="home"><p class="note">Loading your week.</p></main>
+  <main class="wrap hide" id="fuel"></main>
   <div class="dock" id="homeDock"><button class="cta" id="homeGo">Start today</button></div>
 </div>
 <section id="detail" class="hide" aria-label="Workout"></section>
@@ -479,6 +521,7 @@ function plan(abs,di){
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
 const img=k=>'img/'+k+'.jpg';
 const exPic=x=>'ex/'+x.id;
 const bg=(a,b)=>`url(${img(a)}), url(${img(b)})`;
@@ -783,13 +826,211 @@ async function extras(){
 }
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
+/* ---------- fuel: food data ----------
+   Per 100 g as bought. pr = Pak'nSAVE price (NZD); est:1 means estimated, others seen on paknsave.co.nz Dec 2026.
+   pk = pack size in g (or ml). kg:1 = sold loose by the kilo. ea = grams per item. pan:1 = pantry item, lasts more than a week.
+   t = family scaling type: m meat, c carb, v veg, d dairy, x sauce or tin */
+const ING={
+  mince:{n:'NZ beef prime mince',a:'Butchery',t:'m',k:170,p:20,c:0,f:10,kg:1,pr:22.99,fe:1},
+  rump:{n:'Beef rump steak',a:'Butchery',t:'m',k:130,p:22,c:0,f:4.5,kg:1,pr:29.99,fe:1},
+  breast:{n:'Skinless chicken breast',a:'Butchery',t:'m',k:110,p:23,c:0,f:1.5,kg:1,pr:12.99},
+  thigh:{n:'Skinless chicken thigh fillet',a:'Butchery',t:'m',k:145,p:19,c:0,f:7.5,kg:1,pr:18.99},
+  drum:{n:'NZ chicken drumsticks',a:'Butchery',t:'m',k:127,p:15,c:0,f:7.5,kg:1,pr:6.49},
+  basa:{n:'Fisherking basa fillets 1 kg (frozen)',a:'Frozen',t:'m',k:75,p:15,c:0.7,f:1.4,pk:1000,pr:10.99},
+  tuna:{n:'Tuna in springwater 185 g tin',a:'Pantry',t:'m',k:110,p:25,c:0,f:1,pk:185,pr:2.29,est:1,ea:185,u:'tin'},
+  eggs:{n:'Eggs 18 pack',a:'Chilled',t:'d',k:143,p:12.6,c:0.7,f:9.5,pk:1044,pr:10.99,ea:58,u:'egg',fe:1},
+  greek:{n:'Kalo natural Greek yoghurt 800 g',a:'Chilled',t:'d',k:74,p:9.5,c:2.7,f:2.8,pk:800,pr:7.89},
+  cottage:{n:'Anchor cottage cheese 500 g',a:'Chilled',t:'d',k:98,p:11,c:3.5,f:4.5,pk:500,pr:8.59},
+  edam:{n:'Pams Edam cheese 1 kg',a:'Chilled',t:'d',k:340,p:26,c:0,f:26,pk:1000,pr:12.79,pan:1},
+  milk:{n:'Pams standard milk 3 L',a:'Chilled',t:'d',k:66,p:3.4,c:4.8,f:3.4,pk:3000,pr:6.97},
+  whey:{n:'Whey protein 1 kg',a:'Health',t:'d',k:400,p:78,c:8,f:6,pk:1000,pr:59.99,est:1,pan:1},
+  rice:{n:'Long grain white rice 5 kg',a:'Pantry',t:'c',k:360,p:7,c:79,f:0.6,pk:5000,pr:13.99,est:1,pan:1},
+  potato:{n:'White washed potatoes',a:'Produce',t:'c',k:77,p:2,c:17,f:0.1,kg:1,pr:3.49},
+  kumara:{n:'Kumara',a:'Produce',t:'c',k:86,p:1.6,c:20,f:0.1,kg:1,pr:4.99,est:1},
+  ricecake:{n:'Rice cakes 150 g',a:'Pantry',t:'c',k:385,p:8,c:81,f:3,pk:150,pr:2.29,est:1,ea:9,u:'cake'},
+  mixveg:{n:'Pams mixed veges 1 kg (frozen)',a:'Frozen',t:'v',k:60,p:3,c:9,f:0.5,pk:1000,pr:3.09},
+  broc:{n:'Broccoli',a:'Produce',t:'v',k:34,p:2.8,c:4,f:0.4,ea:300,pr:1.49,u:'head'},
+  spinach:{n:'Frozen spinach 500 g',a:'Frozen',t:'v',k:23,p:2.9,c:1.4,f:0.4,pk:500,pr:3.29,est:1,fe:1},
+  onion:{n:'Brown onions',a:'Produce',t:'v',k:40,p:1.1,c:9,f:0.1,kg:1,pr:3.49},
+  tomtin:{n:'Pams Value chopped tomatoes 400 g',a:'Pantry',t:'x',k:25,p:1,c:4,f:0.2,pk:400,pr:0.89,ea:400,u:'tin'},
+  lentil:{n:'Red lentils 500 g (dried)',a:'Pantry',t:'x',k:340,p:24,c:50,f:1.5,pk:500,pr:3.29,est:1,fe:1},
+  beans:{n:'Black beans 400 g tin (240 g drained)',a:'Pantry',t:'x',k:120,p:8,c:16,f:0.5,pk:240,pr:1.49,est:1,ea:240,u:'tin',fe:1},
+  berries:{n:'Pams blueberries 1 kg (frozen)',a:'Frozen',t:'v',k:62,p:0.4,c:12,f:0.6,pk:1000,pr:11.69},
+  banana:{n:'Bananas',a:'Produce',t:'v',k:90,p:1.1,c:21,f:0.3,kg:1,pr:3.49},
+  apple:{n:'Apples',a:'Produce',t:'v',k:52,p:0.3,c:12,f:0.2,kg:1,pr:3.99,est:1},
+  pine:{n:'Pineapple',a:'Produce',t:'v',k:50,p:0.5,c:12,f:0.1,ea:600,pr:4.49,est:1,u:'whole'},
+  honey:{n:'Honey 500 g',a:'Pantry',t:'x',k:304,p:0.3,c:82,f:0,pk:500,pr:7.99,est:1,pan:1},
+  oil:{n:'Olive oil 1 L',a:'Pantry',t:'x',k:884,p:0,c:0,f:100,pk:1000,pr:13.99,est:1,pan:1},
+  bread:{n:'Sandwich bread loaf',a:'Bakery',t:'c',k:250,p:9,c:45,f:3,ea:700,pr:2.49,est:1,u:'loaf'},
+  cereal:{n:'Weet-Bix 1.2 kg',a:'Pantry',t:'c',k:350,p:12,c:67,f:2,pk:1200,pr:7.49,est:1,pan:1},
+  butter:{n:'Pams pure butter 500 g',a:'Chilled',t:'d',k:740,p:0.5,c:0.5,f:82,pk:500,pr:7.39,pan:1},
+  kidsyog:{n:'Kids yoghurt pottles 6 pack',a:'Chilled',t:'d',k:90,p:4,c:13,f:2.5,ea:600,pr:5.99,est:1,u:'pack'},
+  crackers:{n:'Lunchbox crackers',a:'Pantry',t:'c',k:450,p:9,c:70,f:15,ea:200,pr:2.99,est:1,u:'box'}
+};
+/* family scaling for dinners: what your wife and two kids eat, as a multiple of your plate */
+const FAM={m:1.4,c:2.0,v:1.5,d:1.5,x:1.5};
+const SPICE=6;/* garlic, spices, stock, soy, lemons: weekly estimate */
+const M1=[
+  {id:'a',n:'Steak, eggs and potatoes',it:[['rump',180],['eggs',116],['potato',250],['spinach',100],['oil',5]],how:'Pan-fry the steak 3 to 4 min a side, rest it. Fry 2 eggs in the same pan. Microwave the potatoes 6 min, then crisp them in the pan with the spinach.'},
+  {id:'b',n:'Chicken rice bowl',it:[['breast',220],['rice',70],['mixveg',150],['edam',20]],how:'Cook a batch of chicken and rice on Sunday. Reheat with the veg and grate the cheese on top.'},
+  {id:'c',n:'Eggs and cottage cheese plate',it:[['eggs',174],['cottage',200],['ricecake',27],['pine',150]],how:'Scramble 3 eggs. Serve with cottage cheese on 3 rice cakes and fresh pineapple on the side.'},
+  {id:'d',n:'Tuna and potato power bowl',it:[['tuna',185],['potato',250],['eggs',116],['mixveg',100]],how:'Boil the potatoes and 2 eggs. Toss with the tuna and veg, lemon, salt and pepper.'}
+];
+const SNACK={n:'Protein yoghurt bowl',it:[['greek',250],['whey',30],['berries',100],['honey',10]],how:'Stir the protein powder into the yoghurt, top with berries and honey. Have it as your afternoon meal or after training.'};
+const COFFEE={n:'Coffee with milk',it:[['milk',150]]};
+const DIN=[
+  {id:'bolog',n:'Beef and lentil bolognese with rice',fe:1,it:[['mince',180],['lentil',40],['tomtin',200],['onion',50],['rice',60],['oil',5]],how:['Brown the mince with the onion and garlic.','Add the lentils, tomatoes and 300 ml water. Simmer 25 min.','Serve on rice. Kids can have it on pasta or toast.']},
+  {id:'honey',n:'Honey garlic chicken thighs, kumara and broccoli',it:[['thigh',250],['kumara',250],['broc',150],['honey',10],['oil',5]],how:['Roast kumara wedges at 200°C for 35 min.','Pan-fry the thighs 5 min a side, add honey, garlic and soy for the last minute.','Steam the broccoli.']},
+  {id:'fish',n:'Lemon fish bake with potatoes and veg',it:[['basa',250],['potato',350],['mixveg',200],['edam',20],['oil',10]],how:['Slice potatoes thin, toss in oil and roast 25 min at 200°C.','Lay the fish on top with lemon, garlic and a little cheese. Bake 12 min more.','Serve with the veg.']},
+  {id:'bowl',n:'Beef and black bean rice bowls',fe:1,it:[['mince',170],['beans',120],['rice',60],['tomtin',100],['edam',20],['onion',50]],how:['Brown the mince with onion, cumin and paprika.','Add the beans and tomatoes, simmer 10 min.','Serve on rice with cheese. Kids can have theirs in wraps.']},
+  {id:'drums',n:'Roast drumsticks with potatoes and veg',it:[['drum',300],['potato',300],['mixveg',150],['oil',5]],how:['Season the drumsticks with paprika, garlic and salt.','Roast with the potatoes at 200°C for 45 min.','Remove the skin on your pieces to save about 80 kcal.']},
+  {id:'steak',n:'Steak night with potatoes and greens',fe:1,it:[['rump',220],['potato',300],['broc',150],['spinach',100],['oil',5]],how:['Bring the steak to room temperature, season well.','Pan-fry 3 to 4 min a side, rest 5 min, slice.','Serve with boiled potatoes, broccoli and wilted spinach.']},
+  {id:'curry',n:'Chicken and lentil curry with rice',fe:1,it:[['breast',220],['lentil',40],['tomtin',200],['spinach',100],['onion',50],['rice',60],['oil',5]],how:['Fry onion, garlic and curry powder 2 min.','Add diced chicken, lentils, tomatoes and 300 ml water. Simmer 20 min.','Stir in spinach. Serve on rice.']},
+  {id:'pie',n:'Beef cottage pie',fe:1,it:[['mince',180],['mixveg',200],['potato',300],['edam',15],['onion',50]],how:['Brown mince and onion, add veg, stock and a spoon of flour. Simmer 15 min.','Top with mashed potato and a little cheese.','Bake at 200°C for 20 min.']},
+  {id:'fried',n:'Chicken fried rice',it:[['breast',200],['eggs',116],['rice',55],['mixveg',150],['oil',5]],how:['Cook the rice the day before if you can.','Stir-fry diced chicken 6 min, push aside, scramble the eggs.','Add rice, veg and soy sauce. Fry hot for 3 min.']},
+  {id:'fishrice',n:'Garlic fish with rice and pineapple salsa',it:[['basa',250],['rice',70],['pine',100],['mixveg',150],['oil',10]],how:['Season the fish with garlic, paprika and lemon. Pan-fry 3 min a side.','Dice pineapple with onion, lemon and chilli for a salsa.','Serve with rice and veg.']}
+];
+/* two-week dinner rotation, Monday first */
+const ROT=[['bolog','honey','fish','bowl','drums','steak','curry'],['pie','fried','fishrice','bolog','honey','steak','curry']];
+/* family basics each week: breakfasts, lunchboxes, fruit for the kids */
+const BASICS=[['milk',6000],['bread',2100],['cereal',600],['butter',250],['apple',1500],['banana',1500],['kidsyog',1200],['crackers',400],['eggs',348],['edam',300]];
+/* ---------- fuel: maths ---------- */
+const mac=it=>it.reduce((s,[id,g])=>{const x=ING[id],r=g/100;s.k+=x.k*r;s.p+=x.p*r;s.c+=x.c*r;s.f+=x.f*r;return s},{k:0,p:0,c:0,f:0});
+const DINM=Object.fromEntries(DIN.map(d=>[d.id,d]));
+const famIt=d=>d.it.map(([id,g])=>[id,Math.round(g*FAM[ING[id].t])]);
+function dayMeals(wk,di){return{m1:M1[di%M1.length],sn:SNACK,cf:COFFEE,dn:DINM[ROT[wk%2][di]]}}
+function dayTot(wk,di){const m=dayMeals(wk,di);return mac([...m.m1.it,...m.sn.it,...m.cf.it,...m.dn.it])}
+function weekNeeds(wk){
+  const n={},add=(id,g)=>{n[id]=(n[id]||0)+g};
+  for(let di=0;di<7;di++){const m=dayMeals(wk,di);[...m.m1.it,...m.sn.it,...m.cf.it,...m.dn.it,...famIt(m.dn)].forEach(([id,g])=>add(id,g))}
+  BASICS.forEach(([id,g])=>add(id,g));
+  return n;
+}
+const AISLES=['Produce','Butchery','Chilled','Frozen','Bakery','Pantry','Health'];
+function qtyTxt(x,g){
+  if(x.kg)return (Math.ceil(g/100)/10).toFixed(1)+' kg';
+  if(x.ea&&!x.pk){const c=Math.max(1,Math.ceil(g/x.ea-0.15)),pl={loaf:'loaves',box:'boxes',head:'heads',pack:'packs',whole:'whole'};return c+' '+(c>1?(pl[x.u]||x.u+'s'):x.u)}
+  if(x.ea&&x.pk&&x.u==='tin'){const c=Math.ceil(g/x.ea-0.15);return c+' tin'+(c>1?'s':'')}
+  const p=Math.ceil(g/x.pk-0.1);return p+' × '+(x.pk>=1000?x.pk/1000+' '+(x.id==='milk'?'L':'kg'):x.pk+' g')+(x.id==='eggs'?'':'')
+}
+function buyList(wk){
+  const n=weekNeeds(wk),out=[];
+  for(const id in n){
+    const x={...ING[id],id},g=n[id];let cost,packs;
+    if(x.kg){cost=Math.ceil(g/100)/10*x.pr}
+    else if(x.ea&&!x.pk){packs=Math.max(1,Math.ceil(g/x.ea-0.15));cost=packs*x.pr}
+    else{packs=Math.max(1,Math.ceil(g/x.pk-0.1));cost=x.pan?g/x.pk*x.pr:packs*x.pr}
+    let q=x.pan?'uses about '+(g>=1000?(g/1000).toFixed(1)+' kg':Math.round(g)+' g')+' this week':qtyTxt(x,g);
+    if(id==='eggs')q=Math.ceil(g/x.ea)+' eggs ('+packs+' × 18 pack)';
+    out.push({id,n:x.n,a:x.a,q,g,cost,pan:!!x.pan,est:!!x.est,fe:!!x.fe});
+  }
+  out.sort((a,b)=>AISLES.indexOf(a.a)-AISLES.indexOf(b.a)||a.n.localeCompare(b.n));
+  return out;
+}
+/* ---------- fuel: screen ---------- */
+const CAP=2000,PTARGET=170,BUDGET=300,STORES=['Highland Park','Botany','Ormiston'];
+const fp=Object.assign({store:'Highland Park',next:0,open:{}},lsGet('fuelprefs',{}));
+const flog=lsGet('fuellog',{});
+const ftick=lsGet('fueltick',{});
+const saveF=()=>{lsSet('fuelprefs',fp);lsSet('fuellog',flog);lsSet('fueltick',ftick)};
+const r0=n=>Math.round(n);
+const money=n=>'$'+n.toFixed(2);
+const fwk=()=>{const w=where();return w.pre?0:w.abs};
+function mealCard(key,label,m,fam){
+  const t=mac(m.it),on=fp.open[key];
+  const rows=m.it.map(([id,g])=>{const x=ING[id];const me=x.ea&&x.u==='egg'?Math.round(g/x.ea)+' eggs':g+' g';const f=fam?famIt(m).find(z=>z[0]===id)[1]:0;return`<tr><td>${x.n.replace(/ \d.*$/,'').replace(/ \(.*\)$/,'')}</td><td>${me}</td>${fam?`<td>${x.ea&&x.u==='egg'?Math.round(f/x.ea)+' eggs':f+' g'}</td>`:''}</tr>`}).join('');
+  const how=Array.isArray(m.how)?'<ol>'+m.how.map(s=>`<li>${s}</li>`).join('')+'</ol>':`<p>${m.how}</p>`;
+  return`<div class="meal"><button data-open="${key}" aria-expanded="${!!on}"><div><div class="k">${label}${m.fe?'<span class="fe">Iron-rich</span>':''}</div><div class="t">${m.n}</div></div><div class="n"><b>${r0(t.k)} kcal</b>${r0(t.p)} g protein</div></button>${on?`<div class="body"><table><tr><td></td><td><b>Your plate</b></td>${fam?'<td><b>Family</b></td>':''}</tr>${rows}</table>${how}<p class="k">Carbs ${r0(t.c)} g · Fat ${r0(t.f)} g${fam?' · Family column covers your wife and two kids.':''}</p></div>`:''}</div>`;
+}
+function weighTrend(){
+  const t=t0(),avg=(a,b)=>{const v=[];for(let i=a;i<b;i++){const e=flog[key(addD(t,-i))];if(e&&e.w)v.push(e.w)}return v.length?{n:v.length,a:v.reduce((x,y)=>x+y,0)/v.length}:null};
+  const now=avg(0,7),prev=avg(7,14);
+  if(!now)return'Weigh in each morning after the toilet, before food or drink. The app works from weekly averages, so daily swings of 1 to 2 kg are normal and ignored.';
+  let s=`7-day average <b>${now.a.toFixed(1)} kg</b> from ${now.n} weigh-in${now.n>1?'s':''}.`;
+  if(!prev||now.n<3||prev.n<3)return s+' Keep logging. Advice starts once you have 3 weigh-ins in each of two weeks.';
+  const d=now.a-prev.a;s+=` ${d<0?'Down':'Up'} ${Math.abs(d).toFixed(1)} kg on last week. `;
+  if(d<=-1.3)s+='<b>Dropping fast.</b> Add a banana before training on lifting days. Fast loss eats into strength and recovery.';
+  else if(d<=-0.4)s+='<b>On track.</b> 0.5 to 1 kg a week is the target at your size. Change nothing.';
+  else s+='<b>Loss has slowed.</b> If next week is the same, drop the rice cakes or 20 g of dinner rice (about 100 kcal). Keep protein where it is.';
+  return s;
+}
+function renderFuel(){
+  const wk=fwk(),di=(t0().getDay()+6)%7,m=dayMeals(wk,di),tot=dayTot(wk,di),td=key(t0());
+  const e=flog[td]||{},last=Object.keys(flog).sort().reverse().map(k=>flog[k].w).find(Boolean)||104.5;
+  const w=e.w??'',water=e.water||0;
+  const sw=wk+fp.next,list=buyList(sw),tk=ftick['w'+sw]||{};
+  const food=list.reduce((s,r)=>s+r.cost,0)+SPICE,got=list.filter(r=>tk[r.id]).length;
+  const groups=AISLES.map(a=>{const rs=list.filter(r=>r.a===a);if(!rs.length)return'';return`<div class="grp"><h3>${a}</h3>${rs.map(r=>`<button class="item${tk[r.id]?' got':''}" data-buy="${r.id}" aria-pressed="${!!tk[r.id]}"><span class="tick${tk[r.id]?' on':''}">${tk[r.id]?ICON.tick:''}</span><span><span class="nm">${r.n}</span><span class="q">${r.q}${r.pan?' · pantry, top up when low':''}${r.fe?' · iron':''}</span></span><span class="c">${r.est?'~':''}${money(r.cost)}</span></button>`).join('')}</div>`}).join('');
+  const week=DAYNAMES.map((d,i)=>{const dn=DINM[ROT[wk%2][i]];return mealCard('w'+i,(i===di?'Tonight · ':'')+d,dn,true)}).join('');
+  const pct=Math.min(100,tot.k/CAP*100),left=BUDGET-food;
+  $('#fuel').innerHTML=`
+  <div class="fhero"><div class="meta">${nice(t0())} · Two meals and a protein bowl</div>
+    <div class="big">${r0(tot.k).toLocaleString('en-NZ')}<small> / ${CAP.toLocaleString('en-NZ')} kcal</small></div>
+    <div class="meter" role="img" aria-label="${r0(pct)}% of the 2,000 kcal cap"><b style="width:${pct}%"></b></div>
+    <div class="macros"><div><b>${r0(tot.p)} g</b><small>Protein · aim ${PTARGET}</small></div><div><b>${r0(tot.c)} g</b><small>Carbs</small></div><div><b>${r0(tot.f)} g</b><small>Fat</small></div></div></div>
+  <div class="sec"><h2>Today <small>Tap a meal for the recipe</small></h2>
+    ${mealCard('m1','Meal 1 · late morning',m.m1)}
+    ${mealCard('sn','Afternoon or after training',m.sn)}
+    ${mealCard('dn','Meal 2 · family dinner',m.dn,true)}
+    <p class="small" style="margin-top:4px">Coffee with 150 ml milk is counted (${r0(mac(COFFEE.it).k)} kcal). Black coffee, water and tea are free.</p></div>
+  <div class="sec"><h2>Check-in <small>${nice(t0())}</small></h2><div class="chk">
+    <div class="field" style="margin:0"><label for="fw">Morning weight (kg)</label><div class="wt"><button data-w="-0.1" aria-label="Down 0.1 kg">−</button><input id="fw" type="number" inputmode="decimal" step="0.1" min="40" max="250" value="${w}" placeholder="${last}"><button data-w="0.1" aria-label="Up 0.1 kg">+</button></div></div>
+    <div><label class="k" style="font-size:14px;color:var(--mut)">Water · ${(water*0.5).toFixed(1)} of 3 L</label><div class="cups">${[1,2,3,4,5,6].map(n=>`<button class="${n<=water?'on':''}" data-cup="${n}" aria-label="${n*0.5} litres">${n*0.5}L</button>`).join('')}</div></div>
+    <button class="tog" data-flag="cr" aria-pressed="${!!e.cr}"><span>Creatine 5 g with a meal</span><i></i></button>
+    <button class="tog" data-flag="mg" aria-pressed="${!!e.mg}" style="border:0"><span>Magnesium at night</span><i></i></button>
+    <p class="small" style="margin:0">${weighTrend()}</p></div></div>
+  <div class="sec"><h2>This week's dinners <small>Week ${wk%2?'B':'A'} of 2</small></h2>${week}</div>
+  <div class="sec shop"><h2>Pak'nSAVE list <small>${got} of ${list.length} in the trolley</small></h2>
+    <div class="chips" role="group" aria-label="Which week">${['This week','Next week'].map((t,i)=>`<button data-next="${i}" aria-pressed="${fp.next===i}">${t}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Store" style="margin-top:8px">${STORES.map(s=>`<button data-store="${s}" aria-pressed="${fp.store===s}">${s}</button>`).join('')}</div>
+    <div class="budget"><div><b>${money(food)}</b><small>Estimated shop for the four of you</small></div><div><b class="${left<0?'over':''}">${left<0?'−':''}${money(Math.abs(left))}</b><small>${left<0?'Over':'Left of'} your $${BUDGET} for household items and specials</small></div></div>
+    ${groups}
+    <p class="small">Includes ${money(SPICE)} for garlic, spices, stock, soy sauce and lemons. Prices are from paknsave.co.nz in December 2026 and change week to week and between stores; ~ marks an estimate. Pantry items are counted at the share you use, so the week you restock costs more.</p>
+    <div class="two" style="margin-top:14px"><button class="cta ghost" id="fcopy">Copy list</button><button class="cta ghost" id="fclear">Clear ticks</button></div>
+    <p class="small"><a href="https://www.paknsave.co.nz/shop" style="color:var(--acc)">Open Pak'nSAVE Click &amp; Collect</a> to order for ${fp.store}. You need a Club+ login.</p></div>
+  <div class="sec"><h2>How the plan works</h2><ul class="glance">
+    <li><b>2,000 kcal is the ceiling</b><span>Every day lands between 1,780 and 1,940 kcal, so there is room for a coffee or a piece of fruit without breaking it.</span></li>
+    <li><b>Protein first</b><span>About ${PTARGET} g a day protects muscle and strength while you lose fat. Eat the protein on your plate before the carbs if you're short on appetite.</span></li>
+    <li><b>Iron every day</b><span>Red meat three to four times a week, plus lentils, black beans, eggs and spinach. Pineapple, broccoli and tomatoes add vitamin C, which helps you absorb iron from beans and lentils.</span></li>
+    <li><b>Halal</b><span>Check for the halal mark on the label, or ask the butchery counter at ${fp.store}. No pork, ham or avocado anywhere in the plan.</span></li>
+    <li><b>One dinner for everyone</b><span>Your wife and the kids eat the same dinner in their own portions. Kids can swap rice for pasta, wraps or toast on any night.</span></li>
+    <li><b>Batch cook on Sunday</b><span>Cook 1 kg of rice and the chicken for meal 1, and boil a dozen eggs. Most weekday cooking then takes 20 minutes.</span></li>
+  </ul></div>
+  <div style="height:60px"></div>`;
+}
+function fuelLog(){const k=key(t0());return flog[k]||(flog[k]={})}
+$('#fuel').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.open){fp.open[t.dataset.open]=!fp.open[t.dataset.open];saveF();renderFuel();return}
+  if(t.dataset.buy){const k='w'+(fwk()+fp.next),o=ftick[k]||(ftick[k]={});o[t.dataset.buy]=!o[t.dataset.buy];saveF();renderFuel();return}
+  if(t.dataset.next){fp.next=+t.dataset.next;saveF();renderFuel();return}
+  if(t.dataset.store){fp.store=t.dataset.store;saveF();renderFuel();return}
+  if(t.dataset.cup){const L=fuelLog(),n=+t.dataset.cup;L.water=L.water===n?n-1:n;saveF();renderFuel();return}
+  if(t.dataset.flag){const L=fuelLog();L[t.dataset.flag]=!L[t.dataset.flag];saveF();renderFuel();return}
+  if(t.dataset.w){const i=$('#fw'),v=(parseFloat(i.value||i.placeholder)||104.5)+ +t.dataset.w;i.value=v.toFixed(1);fuelLog().w=+v.toFixed(1);saveF();return}
+  if(t.id==='fclear'){delete ftick['w'+(fwk()+fp.next)];saveF();renderFuel();return}
+  if(t.id==='fcopy'){
+    const L=buyList(fwk()+fp.next),txt="Pak'nSAVE "+fp.store+'\n'+AISLES.map(a=>{const rs=L.filter(r=>r.a===a&&!r.pan);return rs.length?'\n'+a+'\n'+rs.map(r=>'- '+r.n+': '+r.q).join('\n'):''}).join('')+'\n\nPantry, check and top up:\n'+L.filter(r=>r.pan).map(r=>'- '+r.n).join('\n');
+    try{navigator.clipboard.writeText(txt).then(()=>toast('List copied'),()=>toast('Copy blocked on this device'))}catch(err){toast('Copy blocked on this device')}
+  }
+});
+$('#fuel').addEventListener('change',e=>{if(e.target.id==='fw'){const v=parseFloat(e.target.value);const L=fuelLog();if(v>=40&&v<=250)L.w=Math.round(v*10)/10;else delete L.w;saveF();renderFuel()}});
+function setTab(t){
+  st.prefs.tab=t;savePrefs();
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  $('#home').classList.toggle('hide',t!=='train');$('#homeDock').classList.toggle('hide',t!=='train');$('#fuel').classList.toggle('hide',t!=='fuel');
+  if(t==='fuel')renderFuel();else renderHome();
+  window.scrollTo(0,0);
+}
+$$('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
 /* ---------- keep the week current ---------- */
 let lastDay=key(t0());
-function checkDate(){const k=key(t0());if(k!==lastDay){lastDay=k;view.abs=null;if(!P&&!det)renderHome()}}
+function checkDate(){const k=key(t0());if(k!==lastDay){lastDay=k;view.abs=null;if(!P&&!det){st.prefs.tab==='fuel'?renderFuel():renderHome()}}}
 setInterval(checkDate,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDate();if(P)onTick()}});
 
-renderHome();
+setTab(st.prefs.tab==='fuel'?'fuel':'train');
 connect();extras();
 }
 </script>
