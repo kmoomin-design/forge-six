@@ -618,7 +618,7 @@ function renderDetail(){
   $('#dClose').onclick=closeDetail;
   $('#aFav').onclick=()=>{st.prefs.fav[fk]=!fav;savePrefs();renderDetail()};
   $('#aSound').onclick=()=>{st.prefs.sound=!st.prefs.sound;savePrefs();renderDetail()};
-  $('#aVoice').onclick=()=>{st.prefs.voice=!st.prefs.voice;savePrefs();renderDetail()};
+  $('#aVoice').onclick=()=>{st.prefs.voice=!st.prefs.voice;savePrefs();unlockAudio();renderDetail();say('Coach voice on.')};
   $('#aCopy').onclick=()=>{const txt=`Day ${d.c}: ${d.t} (Week ${wkn(abs)} ${p.w.nm})\n`+p.blocks.map(b=>b.nm+'\n'+b.rows.map(r=>r.rest?'  Rest '+r.detail:'  '+(r.sets>1?r.sets+'x ':'')+X[r.id].n+': '+r.detail).join('\n')).join('\n');
     navigator.clipboard?.writeText(txt).then(()=>toast('Workout copied')).catch(()=>toast('Copy is blocked here'))};
   $('#detail').querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const k=b.dataset.swap;st.prefs.swaps[k]=((+st.prefs.swaps[k]||0)+1)%3;savePrefs();const y=$('#detail').scrollTop;renderDetail();$('#detail').scrollTop=y});
@@ -627,14 +627,17 @@ function renderDetail(){
 
 /* ---------- player ---------- */
 let P=null,tick=null,actx=null;
-function beep(n=1){if(!st.prefs.sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=i===n-1?1046:784;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.22;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.start(t);o.stop(t+.2)}}catch(e){}try{navigator.vibrate?.(n>1?[120,80,120]:120)}catch(e){}}
-function say(t){if(!st.prefs.voice||!tts)return;tts.speak(t).catch(()=>{})}
+function beep(n=1){if(!st.prefs.sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume?.();for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=i===n-1?1046:784;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.22;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.start(t);o.stop(t+.2)}}catch(e){}try{navigator.vibrate?.(n>1?[120,80,120]:120)}catch(e){}}
+function say(t){if(!st.prefs.voice||!tts)return;try{tts.speak(t)?.catch?.(()=>{})}catch(e){}}
+function cue(i){const L=stepsNow(),s=L[i];if(!s)return;
+  if(s.kind==='rest'){const n=L[i+1];say('Rest '+(s.sec%60===0?s.sec/60+(s.sec===60?' minute.':' minutes.'):s.sec===150?'two and a half minutes.':s.sec+' seconds.')+''+(n&&n.kind!=='rest'?' Next, '+X[n.id].n+'.':''));return}
+  say((s.kind==='work'?(s.amrap?'Max reps. ':s.reps+' reps. '):s.sec+' seconds. ')+X[s.id].n+'. '+X[s.id].cue)}
 function startPlayer(abs,di){
-  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  unlockAudio();
   P={abs,di,i:0,logs:{},startedAt:Date.now(),e1:{},endAt:null,paused:null};
-  openPlayer();
+  openPlayer();cue(0);
 }
-function resume(){const L=lsGet('live',null);if(!L)return;P=L;P.endAt=null;P.paused=null;openPlayer()}
+function resume(){const L=lsGet('live',null);if(!L)return;unlockAudio();P=L;P.endAt=null;P.paused=null;openPlayer();cue(P.i)}
 function openPlayer(){$('#player').classList.remove('hide');document.body.style.overflow='hidden';try{navigator.wakeLock?.request('screen').then(l=>P&&(P.lock=l)).catch(()=>{})}catch(e){}renderStep();clearInterval(tick);tick=setInterval(onTick,250)}
 function persistLive(){if(!P)return;const{lock,...rest}=P;lsSet('live',rest)}
 function closePlayer(keep){clearInterval(tick);try{P?.lock?.release()}catch(e){}if(!keep)lsSet('live',null);P=null;$('#player').classList.add('hide');$('#player').innerHTML='';document.body.style.overflow=det?'hidden':'';if(det)renderDetail();renderHome()}
@@ -702,14 +705,15 @@ function onTick(){
   updRing();
   if(s.kind!=='work'&&P.endAt&&P.paused==null){
     const left=(P.endAt-Date.now())/1000;
+    if(left<=10.2&&left>9.6&&!P.w10&&(P.total||s.sec)>=25){P.w10=1;say('Ten seconds.')}
     if(left<=3.2&&left>2.8&&!P.warned){P.warned=1;beep(1)}
     if(left<=0){beep(2);advance()}
   }
 }
-function advance(){P.i++;P.endAt=null;P.paused=null;P.warned=0;P.total=null;const s=stepsNow()[P.i];renderStep();if(s&&s.kind!=='rest'){say((s.kind==='work'?(s.amrap?'Max reps. ':s.reps+' reps. '):s.sec+' seconds. ')+X[s.id].n+'. '+X[s.id].cue)}}
+function advance(){P.i++;P.endAt=null;P.paused=null;P.warned=0;P.w10=0;P.total=null;renderStep();cue(P.i)}
 function bindStep(s){
   $('#pX').onclick=()=>confirmBox('Leave this workout?','Your sets so far stay saved, and you can resume from the home screen.','Leave',()=>closePlayer(true),'Keep going');
-  const v=$('#pV');if(v)v.onclick=()=>{st.prefs.voice=!st.prefs.voice;savePrefs();renderStep()};
+  const v=$('#pV');if(v)v.onclick=()=>{st.prefs.voice=!st.prefs.voice;savePrefs();unlockAudio();renderStep();if(st.prefs.voice)cue(P.i)};
   $('#player').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const[f,d]=b.dataset.d.split(',');const inp=f==='w'?$('#iw'):$('#ir');const cur=parseFloat(inp.value)||0;const stepv=f==='w'?(cur<10?1:2.5)*+d:+d;inp.value=Math.max(0,Math.round((cur+stepv)*10)/10)});
   const dn=$('#pDone');if(dn)dn.onclick=()=>{
     const w=parseFloat($('#iw')?.value),r=parseInt($('#ir').value,10)||0;
@@ -717,7 +721,7 @@ function bindStep(s){
     if(s.mode==='rpt'&&s.top&&X[s.id].load===1&&w>0&&r>0)P.e1[s.id]=e1(w,r,s.amrap?0:W[P.abs%6].rir);
     advance();
   };
-  const go=$('#pGo');if(go)go.onclick=()=>{P.endAt=Date.now()+s.sec*1000;P.total=s.sec;renderStep()};
+  const go=$('#pGo');if(go)go.onclick=()=>{unlockAudio();P.endAt=Date.now()+s.sec*1000;P.total=s.sec;renderStep();say('Go.')};
   const pa=$('#pPause');if(pa)pa.onclick=()=>{if(P.paused!=null){P.endAt=Date.now()+P.paused;P.paused=null}else P.paused=P.endAt-Date.now();renderStep()};
   const sk=$('#pSkip');if(sk)sk.onclick=advance;
   const ad=$('#pAdd');if(ad)ad.onclick=()=>{P.endAt+=15000;P.total=(P.total||s.sec)+15;updRing()};
@@ -766,7 +770,9 @@ async function openSettings(){
     <div class="field"><label for="sDate">Programme start date. Week 1, day A falls on this date (pick a Monday) and the app moves a week forward every 7 days.</label><input id="sDate" type="date" value="${p.start||defStart()}"></div>
     <button class="tog" id="sDays" aria-pressed="${p.days===4}"><span>Train 4 days a week (Mon, Tue, Thu, Fri). Day E drops out</span><i></i></button>
     <button class="tog" id="sSound" aria-pressed="${p.sound}"><span>Timer beep and vibration</span><i></i></button>
-    <button class="tog${tts?'':' hide'}" id="sVoice" aria-pressed="${p.voice}"><span>Coach voice reads each move</span><i></i></button>
+    <button class="tog${tts?'':' hide'}" id="sVoice" aria-pressed="${p.voice}"><span>Coach voice reads each move, rests and a 10-second warning</span><i></i></button>
+    <button class="cta ghost${tts?'':' hide'}" id="sVTest" style="margin-top:10px">Test sound and voice</button>
+    <p class="small">No sound? Check the phone volume and the silent switch, and keep the app open on screen during a workout. iPhones pause web apps when the screen locks.</p>
     <p class="small">${n} workout${n===1?'':'s'} logged. ${syncTxt}</p>
     <p class="small">On your phone, open this page in Safari, tap Share, then Add to Home Screen to launch it like an app.</p>
     ${inst}
@@ -778,7 +784,8 @@ async function openSettings(){
   $('#sDate').onchange=e=>{if(!e.target.value)return;p.start=e.target.value;savePrefs();view.abs=null;renderHome();toast('Start date saved')};
   $('#sDays').onclick=e=>{p.days=p.days===4?5:4;e.currentTarget.setAttribute('aria-pressed',p.days===4);savePrefs();view.abs=null;renderHome();toast(p.days+' days a week')};
   $('#sSound').onclick=e=>{p.sound=!p.sound;e.currentTarget.setAttribute('aria-pressed',p.sound);savePrefs()};
-  $('#sVoice').onclick=e=>{p.voice=!p.voice;e.currentTarget.setAttribute('aria-pressed',p.voice);savePrefs()};
+  $('#sVoice').onclick=e=>{p.voice=!p.voice;e.currentTarget.setAttribute('aria-pressed',p.voice);savePrefs();unlockAudio();say('Coach voice on.')};
+  const vt=$('#sVTest');if(vt)vt.onclick=()=>{unlockAudio();beep(2);if(!tts){toast('This browser has no speech voice');return}const was=p.voice;p.voice=true;say('Coach voice check. Goblet squat, ten reps. Chest up, sit between your heels.');p.voice=was;if(!was)toast('Voice works. Switch on the coach voice to hear it in workouts')};
   $('#sInst')?.addEventListener('click',()=>{desk.install.request().catch(()=>toast('Install is not available here'))});
   $('#sOpen')?.addEventListener('click',()=>{desk.install.open()});
   $('#sReset').onclick=()=>confirmBox('Reset everything?','This clears every logged workout and suggested load. Your start date stays.','Reset',async()=>{
@@ -816,11 +823,23 @@ async function connect(){
     if(!P)renderHome();if(det&&!P)renderDetail();
   }catch(e){}
 }
+/* phone speech: pick a clear English voice, unlock on a tap (iOS needs one), never cancel and speak in the same instant */
+let vv=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));for(const re of [/en[-_]NZ/i,/en[-_]GB/i,/en[-_]AU/i,/en[-_]US/i]){const c=vs.filter(v=>re.test(v.lang));if(c.length){vv=c.find(v=>/premium|enhanced/i.test(v.name))||c.find(v=>/daniel|arthur|karen|lee|serena|google/i.test(v.name))||c.find(v=>v.localService)||c[0];return}}}catch(e){}}
+function webVoice(){
+  const ss=speechSynthesis;pickVoice();try{ss.onvoiceschanged=pickVoice}catch(e){}
+  const mk=t=>{const u=new SpeechSynthesisUtterance(t);if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=1;u.pitch=1;u.volume=1;return u};
+  return{
+    speak:t=>{try{const busy=ss.speaking||ss.pending;if(busy)ss.cancel();const go=()=>{try{ss.resume();ss.speak(mk(t))}catch(e){}};busy?setTimeout(go,120):go()}catch(e){}return Promise.resolve()},
+    unlock:()=>{try{if(!vv)pickVoice();const u=mk(' ');u.volume=0;ss.speak(u)}catch(e){}}
+  };
+}
+function unlockAudio(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume?.()}catch(e){}try{tts?.unlock?.()}catch(e){}}
 async function extras(){
   try{if(window.claude?.use){tts=await claude.use('tts');if(det&&!P)renderDetail()}}catch(e){tts=null}
   try{if(window.claude?.use)desk=await claude.use('desktop')}catch(e){}
   if(!tts&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
-    tts={speak:t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';speechSynthesis.speak(u)}catch(e){}return Promise.resolve()}};
+    tts=webVoice();
     if(det&&!P)renderDetail();
   }
 }
