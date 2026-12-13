@@ -884,24 +884,40 @@ const ING={
   cereal:{n:'Weet-Bix 1.2 kg',a:'Pantry',t:'c',k:350,p:12,c:67,f:2,pk:1200,pr:7.49,est:1,pan:1},
   butter:{n:'Pams pure butter 500 g',a:'Chilled',t:'d',k:740,p:0.5,c:0.5,f:82,pk:500,pr:7.39,pan:1},
   kidsyog:{n:'Kids yoghurt pottles 6 pack',a:'Chilled',t:'d',k:90,p:4,c:13,f:2.5,ea:600,pr:5.99,est:1,u:'pack'},
-  crackers:{n:'Lunchbox crackers',a:'Pantry',t:'c',k:450,p:9,c:70,f:15,ea:200,pr:2.99,est:1,u:'box'}
+  crackers:{n:'Lunchbox crackers',a:'Pantry',t:'c',k:450,p:9,c:70,f:15,ea:200,pr:2.99,est:1,u:'box'},
+  biscoff:{n:'Lotus Biscoff biscuits 250 g',a:'Sweet tooth',t:'x',k:486,p:4.9,c:72.6,f:19,pk:250,pr:3.99,pan:1,ea:8,u:'biscuit'},
+  bspread:{n:'Lotus Biscoff smooth spread 400 g',a:'Sweet tooth',t:'x',k:580,p:3,c:57,f:38,pk:400,pr:7.49,est:0,pan:1},
+  cream:{n:'Pams fresh cream 300 ml',a:'Sweet tooth',t:'d',k:349,p:2.4,c:3.1,f:36.3,pk:300,pr:3.09},
+  cocoa:{n:'Pams cocoa powder 250 g',a:'Sweet tooth',t:'x',k:350,p:20,c:15,f:20,pk:250,pr:6.29,pan:1},
+  dchoc:{n:"Whittaker's Dark Ghana 72% 250 g",a:'Sweet tooth',t:'x',k:570,p:8,c:30,f:43,pk:250,pr:6.59,pan:1},
+  sweet:{n:'Natvia sweetener 40 sachets',a:'Sweet tooth',t:'x',k:25,p:0,c:0,f:0,pk:80,pr:5.09,pan:1,ea:2,u:'sachet'}
 };
 /* family scaling for dinners: what your wife and two kids eat, as a multiple of your plate */
 const FAM={m:1.4,c:2.0,v:1.5,d:1.5,x:1.5};
 const SPICE=6;/* garlic, spices, stock, soy, lemons: weekly estimate */
 const M1=[
-  {id:'a',n:'Steak, eggs and potatoes',it:[['rump',180],['eggs',116],['potato',250],['spinach',100],['oil',5]],how:'Pan-fry the steak 3 to 4 min a side, rest it. Fry 2 eggs in the same pan. Microwave the potatoes 6 min, then crisp them in the pan with the spinach.'},
+  {id:'a',n:'Steak, eggs and potatoes',it:[['rump',180],['eggs',116],['potato',150],['spinach',100],['oil',5]],how:'Pan-fry the steak 3 to 4 min a side, rest it. Fry 2 eggs in the same pan. Microwave the potatoes 6 min, then crisp them in the pan with the spinach.'},
   {id:'b',n:'Chicken rice bowl',it:[['breast',220],['rice',70],['mixveg',150],['edam',20]],how:'Cook a batch of chicken and rice on Sunday. Reheat with the veg and grate the cheese on top.'},
   {id:'c',n:'Eggs and cottage cheese plate',it:[['eggs',174],['cottage',200],['ricecake',27],['pine',150]],how:'Scramble 3 eggs. Serve with cottage cheese on 3 rice cakes and fresh pineapple on the side.'},
   {id:'d',n:'Tuna and potato power bowl',it:[['tuna',185],['potato',250],['eggs',116],['mixveg',100]],how:'Boil the potatoes and 2 eggs. Toss with the tuna and veg, lemon, salt and pepper.'}
 ];
-const SNACK={n:'Protein yoghurt bowl',it:[['greek',250],['whey',30],['berries',100],['honey',10]],how:'Stir the protein powder into the yoghurt, top with berries and honey. Have it as your afternoon meal or after training.'};
+const SNACK={n:'Protein yoghurt bowl',it:[['greek',250],['whey',30],['berries',100],['sweet',2]],how:'Stir the protein powder and a sachet of Natvia into the yoghurt, top with berries. Have it as your afternoon meal or after training.'};
+/* sweet finish after dinner: 130 to 145 kcal, one for each night */
+const DES=[
+  {id:'bcake',n:'Biscoff cheesecake pot',it:[['greek',100],['sweet',2],['bspread',5],['biscoff',8]],how:'Stir a sachet of Natvia and a drop of vanilla into the yoghurt. Swirl in 1 level teaspoon of Biscoff spread and crumble 1 biscuit on top.'},
+  {id:'bcream',n:'Warm berries and whipped cream',it:[['berries',120],['cream',20],['sweet',2]],how:'Microwave the frozen berries 60 seconds. Whip 1 tablespoon of cream with half a sachet of Natvia and spoon it on top.'},
+  {id:'mousse',n:'Chocolate yoghurt mousse',it:[['greek',120],['cocoa',6],['sweet',4],['dchoc',5]],how:'Whisk cocoa and 2 sachets of Natvia into the yoghurt until smooth. Grate 1 square of dark chocolate on top. Chill 10 minutes if you can wait.'},
+  {id:'nice',n:'Chocolate banana nice cream',it:[['banana',100],['milk',40],['cocoa',5]],how:'Slice a ripe banana and freeze it (do this in the morning). Blend with the milk and cocoa until thick, like soft serve.'},
+  {id:'pine',n:'Grilled pineapple with Biscoff yoghurt',it:[['pine',150],['greek',60],['biscoff',4],['sweet',2]],how:'Grill or pan-fry pineapple slices until golden, with cinnamon. Top with sweetened yoghurt and half a crumbled Biscoff.'},
+  {id:'apple',n:'Baked cinnamon apple with Biscoff crumb',it:[['apple',150],['greek',50],['biscoff',4]],how:'Core and slice the apple, add cinnamon and 2 tablespoons of water. Microwave 3 minutes covered. Top with yoghurt and half a crumbled Biscoff.'},
+  {id:'choc',n:'Dark chocolate and berries',it:[['dchoc',10],['berries',120]],how:'Two squares of Whittaker\'s 72% with a bowl of berries, thawed or frozen. Eat the chocolate slowly. It lands better than a whole bar.'}
+];
 const COFFEE={n:'Coffee with milk',it:[['milk',150]]};
 const DIN=[
   {id:'bolog',n:'Beef and lentil bolognese with rice',fe:1,it:[['mince',180],['lentil',40],['tomtin',200],['onion',50],['rice',60],['oil',5]],how:['Brown the mince with the onion and garlic.','Add the lentils, tomatoes and 300 ml water. Simmer 25 min.','Serve on rice. Kids can have it on pasta or toast.']},
   {id:'honey',n:'Honey garlic chicken thighs, kumara and broccoli',it:[['thigh',250],['kumara',250],['broc',150],['honey',10],['oil',5]],how:['Roast kumara wedges at 200°C for 35 min.','Pan-fry the thighs 5 min a side, add honey, garlic and soy for the last minute.','Steam the broccoli.']},
   {id:'fish',n:'Lemon fish bake with potatoes and veg',it:[['basa',250],['potato',350],['mixveg',200],['edam',20],['oil',10]],how:['Slice potatoes thin, toss in oil and roast 25 min at 200°C.','Lay the fish on top with lemon, garlic and a little cheese. Bake 12 min more.','Serve with the veg.']},
-  {id:'bowl',n:'Beef and black bean rice bowls',fe:1,it:[['mince',170],['beans',120],['rice',60],['tomtin',100],['edam',20],['onion',50]],how:['Brown the mince with onion, cumin and paprika.','Add the beans and tomatoes, simmer 10 min.','Serve on rice with cheese. Kids can have theirs in wraps.']},
+  {id:'bowl',n:'Beef and black bean rice bowls',fe:1,it:[['mince',170],['beans',120],['rice',50],['tomtin',100],['edam',20],['onion',50]],how:['Brown the mince with onion, cumin and paprika.','Add the beans and tomatoes, simmer 10 min.','Serve on rice with cheese. Kids can have theirs in wraps.']},
   {id:'drums',n:'Roast drumsticks with potatoes and veg',it:[['drum',300],['potato',300],['mixveg',150],['oil',5]],how:['Season the drumsticks with paprika, garlic and salt.','Roast with the potatoes at 200°C for 45 min.','Remove the skin on your pieces to save about 80 kcal.']},
   {id:'steak',n:'Steak night with potatoes and greens',fe:1,it:[['rump',220],['potato',300],['broc',150],['spinach',100],['oil',5]],how:['Bring the steak to room temperature, season well.','Pan-fry 3 to 4 min a side, rest 5 min, slice.','Serve with boiled potatoes, broccoli and wilted spinach.']},
   {id:'curry',n:'Chicken and lentil curry with rice',fe:1,it:[['breast',220],['lentil',40],['tomtin',200],['spinach',100],['onion',50],['rice',60],['oil',5]],how:['Fry onion, garlic and curry powder 2 min.','Add diced chicken, lentils, tomatoes and 300 ml water. Simmer 20 min.','Stir in spinach. Serve on rice.']},
@@ -910,27 +926,28 @@ const DIN=[
   {id:'fishrice',n:'Garlic fish with rice and pineapple salsa',it:[['basa',250],['rice',70],['pine',100],['mixveg',150],['oil',10]],how:['Season the fish with garlic, paprika and lemon. Pan-fry 3 min a side.','Dice pineapple with onion, lemon and chilli for a salsa.','Serve with rice and veg.']}
 ];
 /* two-week dinner rotation, Monday first */
-const ROT=[['bolog','honey','fish','bowl','drums','steak','curry'],['pie','fried','fishrice','bolog','honey','steak','curry']];
+const ROT=[['bolog','honey','fish','bowl','drums','steak','curry'],['pie','fried','fishrice','bolog','honey','bowl','curry']];
 /* family basics each week: breakfasts, lunchboxes, fruit for the kids */
 const BASICS=[['milk',6000],['bread',2100],['cereal',600],['butter',250],['apple',1500],['banana',1500],['kidsyog',1200],['crackers',400],['eggs',348],['edam',300]];
 /* ---------- fuel: maths ---------- */
 const mac=it=>it.reduce((s,[id,g])=>{const x=ING[id],r=g/100;s.k+=x.k*r;s.p+=x.p*r;s.c+=x.c*r;s.f+=x.f*r;return s},{k:0,p:0,c:0,f:0});
 const DINM=Object.fromEntries(DIN.map(d=>[d.id,d]));
 const famIt=d=>d.it.map(([id,g])=>[id,Math.round(g*FAM[ING[id].t])]);
-function dayMeals(wk,di){return{m1:M1[di%M1.length],sn:SNACK,cf:COFFEE,dn:DINM[ROT[wk%2][di]]}}
-function dayTot(wk,di){const m=dayMeals(wk,di);return mac([...m.m1.it,...m.sn.it,...m.cf.it,...m.dn.it])}
+function dayMeals(wk,di){return{m1:M1[di%M1.length],sn:SNACK,cf:COFFEE,dn:DINM[ROT[wk%2][di]],ds:DES[di%DES.length]}}
+function dayTot(wk,di){const m=dayMeals(wk,di);return mac([...m.m1.it,...m.sn.it,...m.cf.it,...m.dn.it,...m.ds.it])}
+function dayRange(){let lo=9e9,hi=0;for(let w=0;w<2;w++)for(let d=0;d<7;d++){const k=dayTot(w,d).k;lo=Math.min(lo,k);hi=Math.max(hi,k)}return[lo,hi]}
 function weekNeeds(wk){
   const n={},add=(id,g)=>{n[id]=(n[id]||0)+g};
-  for(let di=0;di<7;di++){const m=dayMeals(wk,di);[...m.m1.it,...m.sn.it,...m.cf.it,...m.dn.it,...famIt(m.dn)].forEach(([id,g])=>add(id,g))}
+  for(let di=0;di<7;di++){const m=dayMeals(wk,di);[...m.m1.it,...m.sn.it,...m.cf.it,...m.dn.it,...m.ds.it,...famIt(m.dn)].forEach(([id,g])=>add(id,g))}
   BASICS.forEach(([id,g])=>add(id,g));
   return n;
 }
-const AISLES=['Produce','Butchery','Chilled','Frozen','Bakery','Pantry','Health'];
+const AISLES=['Produce','Butchery','Chilled','Frozen','Bakery','Pantry','Sweet tooth','Health'];
 function qtyTxt(x,g){
   if(x.kg)return (Math.ceil(g/100)/10).toFixed(1)+' kg';
   if(x.ea&&!x.pk){const c=Math.max(1,Math.ceil(g/x.ea-0.15)),pl={loaf:'loaves',box:'boxes',head:'heads',pack:'packs',whole:'whole'};return c+' '+(c>1?(pl[x.u]||x.u+'s'):x.u)}
   if(x.ea&&x.pk&&x.u==='tin'){const c=Math.ceil(g/x.ea-0.15);return c+' tin'+(c>1?'s':'')}
-  const p=Math.ceil(g/x.pk-0.1);return p+' × '+(x.pk>=1000?x.pk/1000+' '+(x.id==='milk'?'L':'kg'):x.pk+' g')+(x.id==='eggs'?'':'')
+  const p=Math.max(1,Math.ceil(g/x.pk-0.1)),ml=x.id==='milk'||x.id==='cream';return p+' × '+(x.pk>=1000?x.pk/1000+(ml?' L':' kg'):x.pk+(ml?' ml':' g'))
 }
 function buyList(wk){
   const n=weekNeeds(wk),out=[];
@@ -941,6 +958,8 @@ function buyList(wk){
     else{packs=Math.max(1,Math.ceil(g/x.pk-0.1));cost=x.pan?g/x.pk*x.pr:packs*x.pr}
     let q=x.pan?'uses about '+(g>=1000?(g/1000).toFixed(1)+' kg':Math.round(g)+' g')+' this week':qtyTxt(x,g);
     if(id==='eggs')q=Math.ceil(g/x.ea)+' eggs ('+packs+' × 18 pack)';
+    if(id==='sweet')q='uses about '+Math.round(g/2)+' sachets this week';
+    if(id==='biscoff')q='uses about '+Math.round(g/8)+' biscuits this week';
     out.push({id,n:x.n,a:x.a,q,g,cost,pan:!!x.pan,est:!!x.est,fe:!!x.fe});
   }
   out.sort((a,b)=>AISLES.indexOf(a.a)-AISLES.indexOf(b.a)||a.n.localeCompare(b.n));
@@ -983,7 +1002,7 @@ function renderFuel(){
   const week=DAYNAMES.map((d,i)=>{const dn=DINM[ROT[wk%2][i]];return mealCard('w'+i,(i===di?'Tonight · ':'')+d,dn,true)}).join('');
   const pct=Math.min(100,tot.k/CAP*100),left=BUDGET-food;
   $('#fuel').innerHTML=`
-  <div class="fhero"><div class="meta">${nice(t0())} · Two meals and a protein bowl</div>
+  <div class="fhero"><div class="meta">${nice(t0())} · Two meals, a protein bowl and dessert</div>
     <div class="big">${r0(tot.k).toLocaleString('en-NZ')}<small> / ${CAP.toLocaleString('en-NZ')} kcal</small></div>
     <div class="meter" role="img" aria-label="${r0(pct)}% of the 2,000 kcal cap"><b style="width:${pct}%"></b></div>
     <div class="macros"><div><b>${r0(tot.p)} g</b><small>Protein · aim ${PTARGET}</small></div><div><b>${r0(tot.c)} g</b><small>Carbs</small></div><div><b>${r0(tot.f)} g</b><small>Fat</small></div></div></div>
@@ -991,6 +1010,7 @@ function renderFuel(){
     ${mealCard('m1','Meal 1 · late morning',m.m1)}
     ${mealCard('sn','Afternoon or after training',m.sn)}
     ${mealCard('dn','Meal 2 · family dinner',m.dn,true)}
+    ${mealCard('ds','Sweet finish · after dinner',m.ds)}
     <p class="small" style="margin-top:4px">Coffee with 150 ml milk is counted (${r0(mac(COFFEE.it).k)} kcal). Black coffee, water and tea are free.</p></div>
   <div class="sec"><h2>Check-in <small>${nice(t0())}</small></h2><div class="chk">
     <div class="field" style="margin:0"><label for="fw">Morning weight (kg)</label><div class="wt"><button data-w="-0.1" aria-label="Down 0.1 kg">−</button><input id="fw" type="number" inputmode="decimal" step="0.1" min="40" max="250" value="${w}" placeholder="${last}"><button data-w="0.1" aria-label="Up 0.1 kg">+</button></div></div>
@@ -999,6 +1019,7 @@ function renderFuel(){
     <button class="tog" data-flag="mg" aria-pressed="${!!e.mg}" style="border:0"><span>Magnesium at night</span><i></i></button>
     <p class="small" style="margin:0">${weighTrend()}</p></div></div>
   <div class="sec"><h2>This week's dinners <small>Week ${wk%2?'B':'A'} of 2</small></h2>${week}</div>
+  <div class="sec"><h2>Sweet finish <small>One for every night</small></h2>${DAYNAMES.map((d,i)=>mealCard('z'+i,(i===di?'Tonight · ':'')+d,DES[i%DES.length])).join('')}<p class="small">Each one is 130 to 145 kcal and already counted in your daily total. Biscoff, cocoa, chocolate and Natvia last several weeks, so most weeks you only buy cream and fruit.</p></div>
   <div class="sec shop"><h2>Pak'nSAVE list <small>${got} of ${list.length} in the trolley</small></h2>
     <div class="chips" role="group" aria-label="Which week">${['This week','Next week'].map((t,i)=>`<button data-next="${i}" aria-pressed="${fp.next===i}">${t}</button>`).join('')}</div>
     <div class="chips" role="group" aria-label="Store" style="margin-top:8px">${STORES.map(s=>`<button data-store="${s}" aria-pressed="${fp.store===s}">${s}</button>`).join('')}</div>
@@ -1008,11 +1029,12 @@ function renderFuel(){
     <div class="two" style="margin-top:14px"><button class="cta ghost" id="fcopy">Copy list</button><button class="cta ghost" id="fclear">Clear ticks</button></div>
     <p class="small"><a href="https://www.paknsave.co.nz/shop" style="color:var(--acc)">Open Pak'nSAVE Click &amp; Collect</a> to order for ${fp.store}. You need a Club+ login.</p></div>
   <div class="sec"><h2>How the plan works</h2><ul class="glance">
-    <li><b>2,000 kcal is the ceiling</b><span>Every day lands between 1,780 and 1,940 kcal, so there is room for a coffee or a piece of fruit without breaking it.</span></li>
+    <li><b>2,000 kcal is the ceiling</b><span>Every day lands between ${r0(dayRange()[0]).toLocaleString('en-NZ')} and ${r0(dayRange()[1]).toLocaleString('en-NZ')} kcal, dessert included. Extra treats push you over, so swap rather than add.</span></li>
     <li><b>Protein first</b><span>About ${PTARGET} g a day protects muscle and strength while you lose fat. Eat the protein on your plate before the carbs if you're short on appetite.</span></li>
     <li><b>Iron every day</b><span>Red meat three to four times a week, plus lentils, black beans, eggs and spinach. Pineapple, broccoli and tomatoes add vitamin C, which helps you absorb iron from beans and lentils.</span></li>
     <li><b>Halal</b><span>Check for the halal mark on the label, or ask the butchery counter at ${fp.store}. No pork, ham or avocado anywhere in the plan.</span></li>
     <li><b>One dinner for everyone</b><span>Your wife and the kids eat the same dinner in their own portions. Kids can swap rice for pasta, wraps or toast on any night.</span></li>
+    <li><b>Sweet tooth</b><span>Dessert comes last, after a high-protein dinner, when it satisfies most. Keep Biscoff and chocolate out of sight and portion them straight into the bowl.</span></li>
     <li><b>Batch cook on Sunday</b><span>Cook 1 kg of rice and the chicken for meal 1, and boil a dozen eggs. Most weekday cooking then takes 20 minutes.</span></li>
   </ul></div>
   <div style="height:60px"></div>`;
