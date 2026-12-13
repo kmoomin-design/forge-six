@@ -890,6 +890,7 @@ const ING={
   cream:{n:'Pams fresh cream 300 ml',a:'Sweet tooth',t:'d',k:349,p:2.4,c:3.1,f:36.3,pk:300,pr:3.09},
   cocoa:{n:'Pams cocoa powder 250 g',a:'Sweet tooth',t:'x',k:350,p:20,c:15,f:20,pk:250,pr:6.29,pan:1},
   dchoc:{n:"Whittaker's Dark Ghana 72% 250 g",a:'Sweet tooth',t:'x',k:570,p:8,c:30,f:43,pk:250,pr:6.59,pan:1},
+  straw:{n:'NZ strawberries 250 g punnet',a:'Produce',t:'v',k:32,p:0.7,c:7.7,f:0.3,pk:250,pr:3.49},
   sweet:{n:'Natvia sweetener 40 sachets',a:'Sweet tooth',t:'x',k:25,p:0,c:0,f:0,pk:80,pr:5.09,pan:1,ea:2,u:'sachet'}
 };
 /* family scaling for dinners: what your wife and two kids eat, as a multiple of your plate */
@@ -901,16 +902,16 @@ const M1=[
   {id:'c',n:'Eggs and cottage cheese plate',it:[['eggs',174],['cottage',200],['ricecake',27],['pine',150]],how:'Scramble 3 eggs. Serve with cottage cheese on 3 rice cakes and fresh pineapple on the side.'},
   {id:'d',n:'Tuna and potato power bowl',it:[['tuna',185],['potato',250],['eggs',116],['mixveg',100]],how:'Boil the potatoes and 2 eggs. Toss with the tuna and veg, lemon, salt and pepper.'}
 ];
-const SNACK={n:'Protein yoghurt bowl',it:[['greek',250],['whey',30],['berries',100],['sweet',2]],how:'Stir the protein powder and a sachet of Natvia into the yoghurt, top with berries. Have it as your afternoon meal or after training.'};
-/* sweet finish after dinner: 130 to 145 kcal, one for each night */
+const SNACK={n:'Protein yoghurt bowl',it:[['greek',220],['whey',25],['berries',100],['sweet',2]],how:'Stir the protein powder and a sachet of Natvia into the yoghurt, top with berries. Have it as your afternoon meal or after training.'};
+/* sweet finish after dinner: protein-first takes on viral desserts, a different one each night */
 const DES=[
-  {id:'bcake',n:'Biscoff cheesecake pot',it:[['greek',100],['sweet',2],['bspread',5],['biscoff',8]],how:'Stir a sachet of Natvia and a drop of vanilla into the yoghurt. Swirl in 1 level teaspoon of Biscoff spread and crumble 1 biscuit on top.'},
-  {id:'bcream',n:'Warm berries and whipped cream',it:[['berries',120],['cream',20],['sweet',2]],how:'Microwave the frozen berries 60 seconds. Whip 1 tablespoon of cream with half a sachet of Natvia and spoon it on top.'},
-  {id:'mousse',n:'Chocolate yoghurt mousse',it:[['greek',120],['cocoa',6],['sweet',4],['dchoc',5]],how:'Whisk cocoa and 2 sachets of Natvia into the yoghurt until smooth. Grate 1 square of dark chocolate on top. Chill 10 minutes if you can wait.'},
-  {id:'nice',n:'Chocolate banana nice cream',it:[['banana',100],['milk',40],['cocoa',5]],how:'Slice a ripe banana and freeze it (do this in the morning). Blend with the milk and cocoa until thick, like soft serve.'},
-  {id:'pine',n:'Grilled pineapple with Biscoff yoghurt',it:[['pine',150],['greek',60],['biscoff',4],['sweet',2]],how:'Grill or pan-fry pineapple slices until golden, with cinnamon. Top with sweetened yoghurt and half a crumbled Biscoff.'},
-  {id:'apple',n:'Baked cinnamon apple with Biscoff crumb',it:[['apple',150],['greek',50],['biscoff',4]],how:'Core and slice the apple, add cinnamon and 2 tablespoons of water. Microwave 3 minutes covered. Top with yoghurt and half a crumbled Biscoff.'},
-  {id:'choc',n:'Dark chocolate and berries',it:[['dchoc',10],['berries',120]],how:'Two squares of Whittaker\'s 72% with a bowl of berries, thawed or frozen. Eat the chocolate slowly. It lands better than a whole bar.'}
+  {id:'cheese',n:'Biscoff cottage cheese cheesecake',it:[['cottage',120],['sweet',2],['biscoff',8]],how:['Blend the cottage cheese with a sachet of Natvia and a drop of vanilla until completely smooth, about 30 seconds.','Spoon into a glass and chill 10 minutes.','Crumble 1 Biscoff biscuit on top. Tastes like no-bake cheesecake.']},
+  {id:'clusters',n:'Frozen strawberry yoghurt clusters',it:[['straw',100],['greek',80],['whey',5],['dchoc',6]],how:['Chop the strawberries. Stir a teaspoon of protein powder into the yoghurt, then fold the strawberries through.','Spoon 5 or 6 mounds onto baking paper and freeze 1 hour.','Melt 1 square of dark chocolate (20 seconds in the microwave), drizzle over and freeze 10 minutes more. Make a double batch for tomorrow\'s school snacks.']},
+  {id:'mousse',n:'Chocolate protein mousse',it:[['whey',25],['cocoa',6],['milk',60],['sweet',2]],how:['Whisk the protein powder, cocoa and Natvia with the milk. Add the milk a little at a time.','Keep whisking hard for 1 minute until it turns thick and glossy.','Chill 10 minutes. Vanilla or chocolate protein both work.']},
+  {id:'brownie',n:'Protein mug brownie',it:[['eggs',58],['whey',15],['cocoa',5],['sweet',2],['cream',5]],how:['In a large mug, mix 1 egg, the protein powder, cocoa, Natvia and a pinch of baking powder.','Microwave 50 to 60 seconds. It should still be a little gooey in the middle.','Top with a teaspoon of cream. Eat it warm.']},
+  {id:'cream',n:'Blueberry cheesecake cream',it:[['cream',15],['greek',60],['whey',5],['berries',70],['sweet',2]],how:['Whip the cream with the Natvia until soft peaks form.','Fold in the yoghurt and a teaspoon of protein powder.','Spoon over the berries, thawed in the microwave for 40 seconds.']},
+  {id:'nice',n:'Biscoff banana protein nice cream',it:[['banana',70],['milk',30],['whey',15],['bspread',4]],how:['Slice a ripe banana and freeze it in the morning.','Blend with the milk and protein powder until thick like soft serve. Scrape down the sides as you go.','Swirl 1 small teaspoon of Biscoff spread through the top.']},
+  {id:'whip',n:'Pineapple protein whip',it:[['pine',120],['greek',80],['whey',10],['sweet',2]],how:['Chop the pineapple and freeze it (do a whole one on Sunday).','Blend the frozen pineapple with the yoghurt, protein powder and Natvia until thick and smooth.','Eat straight away. It tastes like a soft-serve pineapple ice cream.']}
 ];
 const COFFEE={n:'Coffee with milk',it:[['milk',150]]};
 const DIN=[
@@ -935,6 +936,7 @@ const DINM=Object.fromEntries(DIN.map(d=>[d.id,d]));
 const famIt=d=>d.it.map(([id,g])=>[id,Math.round(g*FAM[ING[id].t])]);
 function dayMeals(wk,di){return{m1:M1[di%M1.length],sn:SNACK,cf:COFFEE,dn:DINM[ROT[wk%2][di]],ds:DES[di%DES.length]}}
 function dayTot(wk,di){const m=dayMeals(wk,di);return mac([...m.m1.it,...m.sn.it,...m.cf.it,...m.dn.it,...m.ds.it])}
+function desR(){const v=DES.map(d=>mac(d.it));const k=v.map(x=>x.k),p=v.map(x=>x.p);return Math.round(Math.min(...k))+' to '+Math.round(Math.max(...k))+' kcal with '+Math.round(Math.min(...p))+' to '+Math.round(Math.max(...p))+' g protein'}
 function dayRange(){let lo=9e9,hi=0;for(let w=0;w<2;w++)for(let d=0;d<7;d++){const k=dayTot(w,d).k;lo=Math.min(lo,k);hi=Math.max(hi,k)}return[lo,hi]}
 function weekNeeds(wk){
   const n={},add=(id,g)=>{n[id]=(n[id]||0)+g};
@@ -959,7 +961,7 @@ function buyList(wk){
     let q=x.pan?'uses about '+(g>=1000?(g/1000).toFixed(1)+' kg':Math.round(g)+' g')+' this week':qtyTxt(x,g);
     if(id==='eggs')q=Math.ceil(g/x.ea)+' eggs ('+packs+' × 18 pack)';
     if(id==='sweet')q='uses about '+Math.round(g/2)+' sachets this week';
-    if(id==='biscoff')q='uses about '+Math.round(g/8)+' biscuits this week';
+    if(id==='biscoff'){const c=Math.max(1,Math.round(g/8));q='uses about '+c+' biscuit'+(c>1?'s':'')+' this week'}
     out.push({id,n:x.n,a:x.a,q,g,cost,pan:!!x.pan,est:!!x.est,fe:!!x.fe});
   }
   out.sort((a,b)=>AISLES.indexOf(a.a)-AISLES.indexOf(b.a)||a.n.localeCompare(b.n));
@@ -1019,7 +1021,7 @@ function renderFuel(){
     <button class="tog" data-flag="mg" aria-pressed="${!!e.mg}" style="border:0"><span>Magnesium at night</span><i></i></button>
     <p class="small" style="margin:0">${weighTrend()}</p></div></div>
   <div class="sec"><h2>This week's dinners <small>Week ${wk%2?'B':'A'} of 2</small></h2>${week}</div>
-  <div class="sec"><h2>Sweet finish <small>One for every night</small></h2>${DAYNAMES.map((d,i)=>mealCard('z'+i,(i===di?'Tonight · ':'')+d,DES[i%DES.length])).join('')}<p class="small">Each one is 130 to 145 kcal and already counted in your daily total. Biscoff, cocoa, chocolate and Natvia last several weeks, so most weeks you only buy cream and fruit.</p></div>
+  <div class="sec"><h2>Sweet finish <small>One for every night</small></h2>${DAYNAMES.map((d,i)=>mealCard('z'+i,(i===di?'Tonight · ':'')+d,DES[i%DES.length])).join('')}<p class="small">Each one is ${desR()} and already counted in your daily total. Biscoff, cocoa, chocolate, Natvia and protein powder last several weeks, so most weeks you only buy cream, strawberries and fruit.</p></div>
   <div class="sec shop"><h2>Pak'nSAVE list <small>${got} of ${list.length} in the trolley</small></h2>
     <div class="chips" role="group" aria-label="Which week">${['This week','Next week'].map((t,i)=>`<button data-next="${i}" aria-pressed="${fp.next===i}">${t}</button>`).join('')}</div>
     <div class="chips" role="group" aria-label="Store" style="margin-top:8px">${STORES.map(s=>`<button data-store="${s}" aria-pressed="${fp.store===s}">${s}</button>`).join('')}</div>
@@ -1034,7 +1036,7 @@ function renderFuel(){
     <li><b>Iron every day</b><span>Red meat three to four times a week, plus lentils, black beans, eggs and spinach. Pineapple, broccoli and tomatoes add vitamin C, which helps you absorb iron from beans and lentils.</span></li>
     <li><b>Halal</b><span>Check for the halal mark on the label, or ask the butchery counter at ${fp.store}. No pork, ham or avocado anywhere in the plan.</span></li>
     <li><b>One dinner for everyone</b><span>Your wife and the kids eat the same dinner in their own portions. Kids can swap rice for pasta, wraps or toast on any night.</span></li>
-    <li><b>Sweet tooth</b><span>Dessert comes last, after a high-protein dinner, when it satisfies most. Keep Biscoff and chocolate out of sight and portion them straight into the bowl.</span></li>
+    <li><b>Sweet tooth</b><span>Seven different protein desserts, one a night, built on the cottage cheese, protein powder and frozen fruit tricks that are popular on TikTok. Each adds 10 to 23 g of protein, so dessert works for you. Keep Biscoff and chocolate out of sight and portion them straight into the bowl.</span></li>
     <li><b>Batch cook on Sunday</b><span>Cook 1 kg of rice and the chicken for meal 1, and boil a dozen eggs. Most weekday cooking then takes 20 minutes.</span></li>
   </ul></div>
   <div style="height:60px"></div>`;
