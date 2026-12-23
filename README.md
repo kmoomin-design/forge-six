@@ -17,7 +17,7 @@ Forge Six is a personal training app in a single web page. It runs a six-week re
 | `img/*.jpg (the 20 tiles in the img root)` | Fallback pictures. If an exercise or day picture is missing, the app shows the matching tile from here. |
 | `README.md` | This file. |
 
-The pictures in this zip are the current set. Each file in `img/ex/` and `img/days/` is a copy of a shared tile for now, so several exercises show the same picture. Replace them with your own using the same file names. Prompts for each one are below.
+The pictures in this zip are the current set. These files in `img/ex/` now show their own exercise: `bbohp`, `bbpp`, `bbdl`, `kbswing`, `kbswingE`, `mbslam`, `reardelt`, `hkr`, `rackcarry`, `cossack`, `latlunge`. Most other files in `img/ex/` and `img/days/` are still copies of a shared tile, so several exercises show the same picture. Replace them with your own using the same file names. Prompts for each one are below.
 
 ## How the programme works
 
